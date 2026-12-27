@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Privacy — Streamline</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c0c0f;--panel:#15151b;--text:#f3f3f6;--muted:#a1a1ac;--accent:#ff766e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}.page{max-width:760px;margin:0 auto;padding:45px 22px 70px}.back{color:var(--accent);text-decoration:none}.back:hover{text-decoration:underline}h1{font-size:clamp(30px,5vw,44px);letter-spacing:-.04em;margin:30px 0 4px}h2{font-size:19px;margin:28px 0 8px}p,li{color:var(--muted)}a{color:#ff918c}.card{background:var(--panel);border:1px solid #2a2a33;border-radius:15px;padding:18px 20px;margin:20px 0}.small{font-size:12px;color:#83838f}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="./">← Back to Streamline</a>
+    <h1>Privacy notice</h1>
+    <p class="small">Last updated: December 27, 2026</p>
+    <div class="card"><strong>Short version:</strong> Streamline runs in your browser. It does not have a Streamline account database or server that stores your Google sign-in token.</div>
+    <h2>YouTube and Google access</h2>
+    <p>When you choose to sign in, Google asks you to authorize the YouTube account features you use. Streamline sends the resulting access token from your browser to Google’s YouTube Data API. The token is kept in memory and cleared when you sign out or close/reload the page. Streamline does not send it to a Streamline server.</p>
+    <p>The YouTube Data API provides account details needed for the features you use, such as subscriptions, playlists, history, and video uploads. Google processes those requests under its own privacy terms. Video playback uses YouTube’s embedded player, which is also subject to YouTube’s privacy terms.</p>
+    <h2>Browser storage</h2>
+    <p>Your API key, saved videos, and local viewing history are stored in this browser’s local storage on this device. They are not synced by Streamline. You can clear them through Streamline Setup or your browser’s site data settings.</p>
+    <h2>Video uploads</h2>
+    <p>When you submit an upload, the selected video file and the title, description, and privacy setting you choose are sent directly from your browser to YouTube. The upload is private by default. You can choose unlisted or public before uploading.</p>
+    <h2>Contact</h2>
+    <p>Streamline is an open-source project. Questions about this project can be posted in the <a href="https://github.com/canaargo-sudo/streamline-video/issues">GitHub repository</a>.</p>
+  </main>
+</body>
+</html>

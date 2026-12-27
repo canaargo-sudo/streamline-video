@@ -1,21 +1,23 @@
 # Streamline
 
-A fast, single-page YouTube browse, search, and watch app for a laptop. It opens on an Explore feed of popular public videos, so you can start browsing without typing a creator name. It uses no framework, external JavaScript package, analytics, or popup windows. Search thumbnails load lazily, results load a page at a time, and the player is created only after you choose a video.
+Streamline is a lightweight, ad-free video browsing interface powered by the YouTube Data API and YouTube playback.
 
-## Start
+## Features
 
-Open `index.html` in a current browser. In **Setup**, add a YouTube Data API key, then search. The app keeps the key and saved video list in this browser's local storage. Clearing browser site data removes them.
+- Explore videos across categories and search YouTube
+- Continuous loading as you scroll
+- YouTube account sign-in, subscriptions, channel pages, playlists, and watch history
+- Upload videos to your own YouTube channel, private by default
+- Local saved videos and a local watch-history fallback
 
-## Set up search
+## Account setup
 
-YouTube's public search API requires an API key. Create a Google Cloud project, enable **YouTube Data API v3**, create an API key, and paste it into Setup. Follow Google's [official authentication guide](https://developers.google.com/youtube/data/guides/authentication). Restrict the key to YouTube Data API v3 and, if you serve the app from a web origin, to that origin.
+Google sign-in needs a Google OAuth 2.0 **Web application** client ID. In Google Cloud, enable YouTube Data API v3, configure the OAuth consent screen, and add the deployed site origin as an authorized JavaScript origin. Set the client ID in `index.html` as `OAUTH_CLIENT_ID` before deploying.
 
-The Explore feed uses YouTube's public `videos.list` most-popular chart for the US region across categories; Search requests public video search results. The public API does not expose YouTube's personalized Home recommendations, so the Explore feed is not personalized to a Google account. The feed caps videos whose titles or descriptions clearly mention AI-generated content at 20 per feed session. This metadata heuristic cannot reliably identify unlabeled AI videos or distinguish low-effort content. It does not sign into a Google account, access private videos, or download video files. The official YouTube embedded player handles playback and can still display YouTube ads. Streamline removes its own clutter; it cannot make YouTube's player ad-free.
+The app requests `youtube.readonly` to view account data. Subscribing and unsubscribing requests `youtube`; uploading requests `youtube.upload`. Uploads start as private. Google may require the OAuth app to be verified or the account to be listed as a test user before sign-in is available to everyone.
 
-## Notes
+An API key is only needed for public browsing when signed out. Keep access tokens out of the repository; the app keeps them in memory for the current page session.
 
-- Search uses Google's YouTube Data API and needs an internet connection.
-- Search quota is controlled by Google Cloud. A YouTube `search.list` request consumes quota.
-- The page loads a feed on startup when a key is saved. Video thumbnails and the player load on demand.
-- The feed and search results automatically fetch another page when you scroll near the bottom; there is no load-more button.
-- Saved items are stored in this browser on this device.
+## Hosting
+
+This is a static site and can be hosted on GitHub Pages. Playback and search results are provided by YouTube.
