@@ -16,7 +16,7 @@ Google sign-in needs a Google OAuth 2.0 **Web application** client ID. In Google
 
 The app requests `youtube.readonly` to view account data. Subscribing and unsubscribing requests `youtube`; uploading requests `youtube.upload`. Uploads start as private. Google may require the OAuth app to be verified or the account to be listed as a test user before sign-in is available to everyone.
 
-An API key is only needed for public browsing when signed out. Keep access tokens out of the repository; the app keeps them in memory for the current page session.
+Public browsing uses one app-owned YouTube API key that is restricted to this GitHub Pages site and YouTube Data API v3. The key is included in the public client code, so it is not a secret; the restrictions limit where it works. The shared project quota applies to everyone. Visitors do not need to create, paste, or store their own key. Keep OAuth access tokens out of the repository; the app keeps them in memory for the current page session.
 
 ## Hosting
 

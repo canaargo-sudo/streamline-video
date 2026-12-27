@@ -19,7 +19,7 @@
     <p>When you choose to sign in, Google asks you to authorize the YouTube account features you use. Streamline sends the resulting access token from your browser to Google’s YouTube Data API. The token is kept in memory and cleared when you sign out or close/reload the page. Streamline does not send it to a Streamline server.</p>
     <p>The YouTube Data API provides account details needed for the features you use, such as subscriptions, playlists, history, and video uploads. Google processes those requests under its own privacy terms. Video playback uses YouTube’s embedded player, which is also subject to YouTube’s privacy terms.</p>
     <h2>Browser storage</h2>
-    <p>Your API key, saved videos, and local viewing history are stored in this browser’s local storage on this device. They are not synced by Streamline. You can clear them through Streamline Setup or your browser’s site data settings.</p>
+    <p>The public YouTube API key is shared by the app and is restricted to this site and YouTube Data API v3. Saved videos and local viewing history stay in this browser on this device; they are not synced by Streamline. Google access tokens are held in memory for the current page session.</p>
     <h2>Video uploads</h2>
     <p>When you submit an upload, the selected video file and the title, description, and privacy setting you choose are sent directly from your browser to YouTube. The upload is private by default. You can choose unlisted or public before uploading.</p>
     <h2>Contact</h2>
