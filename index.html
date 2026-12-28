@@ -65,7 +65,7 @@
     const API='https://www.googleapis.com/youtube/v3/search';
     const $=s=>document.querySelector(s);
     const state={items:[],pageToken:'',query:'',order:'relevance',view:'home',mode:'feed',busy:false,autoLoadPaused:false,aiCount:0,seq:0,current:null,accessToken:null,grantedScopes:new Set(),userChannel:null,subscriptions:[],playlists:[],channel:null,playlist:null,localHistory:[]};
-    const OAUTH_CLIENT_ID='';
+    const OAUTH_CLIENT_ID='1075358432263-5htfbe9sm1vvq8kidh097r7c8m4i2u1b.apps.googleusercontent.com';
     const APP_API_KEY='AIzaSyDpERqzrExvBBvjnJrWtGSmX4dqMfaEVNs';
     let tokenClient=null;
     try{state.localHistory=JSON.parse(localStorage.getItem('streamline-local-history-v1')||'[]')}catch{}
